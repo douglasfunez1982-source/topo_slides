@@ -13,30 +13,66 @@
 \usetheme{Madrid}
 \usecolortheme{default}
 
-\definecolor{deepblue}{RGB}{0,45,90}
-\definecolor{accentblue}{RGB}{35,105,160}
+% Paleta
+\definecolor{deepblue}{RGB}{6, 97, 140}
+\definecolor{green}{RGB}{72, 140, 19}
+\definecolor{pink}{RGB}{130, 1, 140}
+\definecolor{accentblue}{RGB}{23, 46, 56}
+\definecolor{yellow}{RGB}{140, 78, 3}
 
+% Estructura general
 \setbeamercolor{structure}{fg=deepblue}
-\setbeamercolor{title}{fg=white,bg=deepblue}
+
+% Portada y encabezados
+\setbeamercolor{title}{fg=white,bg=accentblue}
 \setbeamercolor{frametitle}{fg=white,bg=deepblue}
+
+% Barra de navegación superior
 \setbeamercolor{palette primary}{fg=white,bg=deepblue}
-\setbeamercolor{palette secondary}{fg=white,bg=accentblue}
-\setbeamercolor{palette tertiary}{fg=white,bg=deepblue}
-\setbeamercolor{palette quaternary}{fg=white,bg=deepblue}
+\setbeamercolor{palette secondary}{fg=white,bg=green}
+\setbeamercolor{palette tertiary}{fg=white,bg=accentblue}
+\setbeamercolor{palette quaternary}{fg=white,bg=pink}
+
+% Bloques
+\setbeamercolor{block title}{fg=white,bg=deepblue}
+\setbeamercolor{block body}{fg=black,bg=deepblue!8}
+
+\setbeamercolor{block title example}{fg=white,bg=green}
+\setbeamercolor{block body example}{fg=black,bg=green!8}
+
+\setbeamercolor{block title alerted}{fg=white,bg=pink}
+\setbeamercolor{block body alerted}{fg=black,bg=pink!7}
+
+% Elementos destacados
+\setbeamercolor{item}{fg=green}
+\setbeamercolor{subitem}{fg=deepblue}
+\setbeamercolor{alerted text}{fg=pink}
+
+% Índice
+\setbeamercolor{section in toc}{fg=deepblue}
+\setbeamercolor{subsection in toc}{fg=accentblue}
+
+% Pie de página
+\setbeamercolor{author in head/foot}{fg=white,bg=accentblue}
+\setbeamercolor{date in head/foot}{fg=white,bg=deepblue}
+
 
 % Datos de la presentación
-\title[ Título corto ]{Título de la presentación}
-\subtitle{Subtítulo o nombre del proyecto}
-\author{Grupo #2
-}
-\institute{Departamento o institución}
-\date{\today}
+\title[Homeomorfismos]{Homeomorfismos, equivalencia e invariantes}
+\subtitle{Topología MM-algo}
+\author{Grupo \#2}
+%\institute{UNAH-VS}
+\date{Diciembre 3, 2026}
 
 \begin{document}
 
 % Portada
 \begin{frame}
     \titlepage
+    \vfill
+    \begin{center}
+        \includegraphics[width=6cm]{logo_unah.png}
+    \end{center}
 \end{frame}
 
 % Índice
@@ -48,12 +84,9 @@
 \section{Introducción}
 
 \begin{frame}{Introducción}
-    \begin{itemize}
-        \item Presentar el tema de la exposición.
-        \item Explicar el contexto y la motivación.
-        \item Indicar el objetivo principal.
-    \end{itemize}
+    En cada rama de las matemáticas, es fundamental reconocer cuando dos estructuras son equivalentes. Por ejemplo, dos conjuntos son equivalentes si existe una función biyectiva que aplique un conjunto sobre el otro. Dos grupos son isomorfos si existe un homomorfismo entre ellos que sea biyectivo. Se dice que dos espacios topológicos son equivalentes si son homeomorfos. Los homeomorfismos nacen de la necesidad de estudiar las propiedades geométricas que sobreviven a las deformaciones continuas(estirar, escoger, doblar o retorcer).
 \end{frame}
+
 
 \begin{frame}{Objetivos}
     \begin{block}{Objetivo general}
@@ -72,59 +105,6 @@
 % ------------------------------------------------
 \section{Marco teórico}
 
-\begin{frame}{Equivalencia entre E.T}
-	\begin{block}{Definición}
-		Se dice que dos espacios topológicos, $(X, \, \tau_X)$ y $(Y, \, \tau_Y)$ son equivalentes si existe un homeomorfismo entre ellos y se denota de la siguiente manera:
-		
-		$$(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y)$$
-	\end{block}
-	
-	Además, esta relación $\widetilde{=}$ es una relación de equivalencia, por lo que cumple las siguientes propiedades:
-	
-	\begin{enumerate}
-		\item Reflexividad: $(X, \, \tau_X) \, \widetilde{=} \, (X, \, \tau_X)$
-		\item Simetría: $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \iff 
-		(Y, \, \tau_Y) \, \widetilde{=} \, (X, \, \tau_X)$
-		\item Transitividad: $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
-		(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z) \implies
-		(X, \, \tau_X) \, \widetilde{=} \, (Z, \, \tau_Z)$
-	\end{enumerate}
-\end{frame}
-
-	\begin{frame}{Demostración}
-		\begin{enumerate}
-			\item Sea $(X, \, \tau_X)$ un espacio topológico. Note que $\exists f(x) = x \text{ con } f: (X, \, \tau_X) \to (X, \, \tau_X)$ tal que $\forall U \in \tau_X, \, f(U) = U \in T_X.$ Es evidente que $f(x)$ es biyectiva y que además $f^{-1}(x) = x$.
-			
-			$\implies (X, \, \tau_X) \, \widetilde{=} \, (X, \, \tau_X)$  
-			
-			\item Suponga que $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y)$. Entonces, $\exists f: X \to Y$ tal que $f(x)$ es biyectiva, y continua al igual que su inversa.
-			
-			Considere entonces $f^{-1}: Y \to X$ siendo $f^{-1}(x)$ biyectiva. Como la inversa de $f^{-1}(x)$ es $f(x)$ y esta es continua, entonces $f^{-1}(x)$ es un homeomorfismo.
-			
-			$\implies (X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \iff 
-			(Y, \, \tau_Y) \, \widetilde{=} \, (X, \, \tau_X)$
-		\end{enumerate}
-	\end{frame}
-
-	\begin{frame}
-		\begin{enumerate}
-			\setcounter{enumi}{2}
-			\item Nuestra hipótesis es $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
-			(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z)$
-			$\implies \exists f: X \to Y \,\, \wedge \,\, g: Y \to Z$ donde ambas funciones al igual que sus inversas son continuas. \medskip
-			
-			Tome $g \circ f: X \to Z$, como la composición de funciones continuas es continua, $g \circ f$ es continua. Por otro lado, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}: Z \to X$ también es continua. \medskip
-			
-			Al ser $(g \circ f)(x)$ continua al igual que su inversa y además biyectiva entonces $(g \circ f)(x)$ es un homeomorfismo de $X$ a $Z$. \medskip
-			
-			Concluimos que $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
-			(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z) \implies
-			(X, \, \tau_X) \, \widetilde{=} \, (Z, \, \tau_Z)$
-		\end{enumerate}
-		
-		$$\therefore \widetilde{=} \text{ es una relación de equivalencia.}$$
-	\end{frame}
-
 \begin{frame}{Antecedentes y conceptos}
     \begin{itemize}
         \item Definir los conceptos principales.
@@ -133,23 +113,354 @@
     \end{itemize}
 \end{frame}
 
-% ------------------------------------------------
-\section{Metodología}
-
-\begin{frame}{Metodología}
-    \begin{columns}[T]
-        \begin{column}{0.48\textwidth}
-            \begin{block}{Enfoque}
-                Describir el enfoque del trabajo.
-            \end{block}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \begin{block}{Procedimiento}
-                Describir los métodos y las técnicas utilizadas.
-            \end{block}
-        \end{column}
-    \end{columns}
+% 3. Diferencia entre una biyección continua y un homeomorfismo.
+\begin{frame}{Continuidad y Homeomorfismo}
+    Todo homeomorfismo $f : (X,\tau) \to (Y,\tau_1)$ es continuo, pero no toda función continua es un homeomorfismo. \\
+ Para ser homeomorfismo se requiere: \\
+    \begin{itemize}
+        \item $f$ sea \textbf{biyectiva}
+        \item $f$ sea \textbf{continua} y
+        \item $f^{-1}$ también sea \textbf{continua}.
+    \end{itemize}
+    \begin{block}{Resultado}
+    Sea $f : (X,\tau) \to (Y,\tau_1)$ una función \textbf{biyectiva y continua}. Entonces:
+    \[
+      f \text{ es homeomorfismo} \iff f \text{ es abierta}
+    \]
+  \end{block}
 \end{frame}
+
+\begin{frame}{Demostración ($\Rightarrow$): Si $f$ es homeomorfismo, es abierta}
+  \begin{itemize}
+    \item Supongamos $f$ homeomorfismo $\implies f^{-1}$ es continua.
+    \item Sea $U \in \tau$ abierto en $X$.
+    \item Por continuidad de $f^{-1}$, su preimagen de $U$ es abierta en $Y$:
+      \[
+        (f^{-1})^{-1}(U) \in \tau_1
+      \]
+    \item Como $(f^{-1})^{-1}(U) = f(U)$, se sigue que $f(U) \in \tau_1$.
+  \end{itemize}
+  \vspace{0.2cm}
+\textbf{Conclusión:} $f$ es un homeomorfismo $\implies$ $f$ es abierta.
+\end{frame}
+
+\begin{frame}{Demostración ($\Leftarrow$): Si $f$ es abierta, es homeomorfismo}
+  \begin{itemize}
+    \item Supongamos $f$ biyectiva, continua y abierta. Falta ver que $f^{-1}$ es continua.
+    \item Sea $U \in \tau$ abierto en $X$. Como $f$ es abierta, $f(U) \in \tau_1$.
+    \item Por biyectividad de $f$:
+      \[
+        (f^{-1})^{-1}(U) = f(U) \in \tau_1
+      \]
+    \item La preimagen de todo abierto $U \subseteq X$ bajo $f^{-1}$ es abierta en $Y$.
+  \end{itemize}
+  \vspace{0.2cm}
+  \textbf{Conclusión:} $f^{-1}$ es continua $\implies f$ es homeomorfismo.
+\end{frame}
+
+\begin{frame}{Equivalencia entre E.T}
+	\begin{alertblock}{Definición}
+		Se dice que dos espacios topológicos, $(X, \, \tau_X)$ y $(Y, \, \tau_Y)$ son equivalentes si existe un homeomorfismo entre ellos y se denota de la siguiente manera:
+			
+		$$(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y)$$
+	\end{alertblock}
+		
+	Además, esta relación $\widetilde{=}$ es una relación de equivalencia, por lo que cumple las siguientes propiedades:
+		
+	\begin{enumerate}
+		\item Reflexividad: $(X, \, \tau_X) \, \widetilde{=} \, (X, \, \tau_X)$
+		\item Simetría: $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \iff 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (X, \, \tau_X)$
+		\item Transitividad: $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z) \implies
+			(X, \, \tau_X) \, \widetilde{=} \, (Z, \, \tau_Z)$
+	\end{enumerate}
+\end{frame}
+	
+\begin{frame}{Demostración}
+	\begin{enumerate}
+		\item Sea $(X, \, \tau_X)$ un espacio topológico. Note que $\exists f(x) = x \text{ con } f: (X, \, \tau_X) \to (X, \, \tau_X)$ tal que $\forall U \in \tau_X, \, f(U) = U \in T_X.$ Es evidente que $f(x)$ es biyectiva y que además $f^{-1}(x) = x$.
+			
+		$\implies (X, \, \tau_X) \, \widetilde{=} \, (X, \, \tau_X)$  
+			
+		\item Suponga que $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y)$. Entonces, $\exists f: X \to Y$ tal que $f(x)$ es biyectiva, y continua al igual que su inversa.
+			
+		Considere entonces $f^{-1}: Y \to X$ siendo $f^{-1}(x)$ biyectiva. Como la inversa de $f^{-1}(x)$ es $f(x)$ y esta es continua, entonces $f^{-1}(x)$ es un homeomorfismo.
+			
+		$\implies (X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \iff 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (X, \, \tau_X)$
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}
+	\begin{enumerate}
+		\setcounter{enumi}{2}
+		\item Nuestra hipótesis es $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z)$
+			$\implies \exists f: X \to Y \,\, \wedge \,\, g: Y \to Z$ donde ambas funciones al igual que sus inversas son continuas. \medskip
+			
+		Tome $g \circ f: X \to Z$, como la composición de funciones continuas es continua, $g \circ f$ es continua. Por otro lado, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}: Z \to X$ también es continua. \medskip
+			
+		Al ser $(g \circ f)(x)$ continua al igual que su inversa y además biyectiva entonces $(g \circ f)(x)$ es un homeomorfismo de $X$ a $Z$. \medskip
+			
+		Concluimos que $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z) \implies
+			(X, \, \tau_X) \, \widetilde{=} \, (Z, \, \tau_Z)$
+	\end{enumerate}
+		
+	$$\therefore \widetilde{=} \text{ es una relación de equivalencia.}$$
+\end{frame}
+
+	% ==========================================
+	% DIAPOSITIVA 2
+	% INVARIANTE TOPOLÓGICO
+	% ==========================================
+	
+	\begin{frame}{Invariante Topológico}
+		
+		\textbf{Definición:}
+		
+		Una propiedad $P$ se denomina
+		\textbf{invariante topológico} si se conserva
+		bajo homeomorfismos. Es decir, si un espacio
+		topológico $(X,\mathcal{T})$ posee la propiedad
+		$P$, entonces todo espacio $(Y,\mathcal{T}^*)$
+		homeomorfo a $X$ también posee dicha propiedad.
+		
+		\vspace{0.5cm}
+		
+		\textbf{Idea fundamental:}
+		
+		Dos espacios homeomorfos comparten las mismas
+		propiedades topológicas, aunque sus formas o
+		representaciones geométricas sean diferentes.
+		
+		\vspace{0.4cm}
+		
+		\begin{center}
+			\[
+			X\cong Y
+			\quad\Longrightarrow\quad
+			X\text{ e }Y\text{ comparten sus invariantes topológicos.}
+			\]
+		\end{center}
+		
+	\end{frame}
+	
+	% ==========================================
+	% DIAPOSITIVA 3
+	% TEOREMA DE HAUSDORFF - PARTE 1
+	% ==========================================
+	
+	\begin{frame}{La propiedad de Hausdorff es un invariante topológico}
+		
+		\textbf{Teorema:}
+		
+		Sea $(X,\mathcal{T})$ un espacio de Hausdorff
+		($T_2$) y sea $f:X\to Y$ un homeomorfismo.
+		Entonces, $(Y,\mathcal{T}^*)$ también es un
+		espacio de Hausdorff.
+		
+		\vspace{0.3cm}
+		
+		\textbf{Demostración:}
+		
+		\begin{enumerate}
+			
+			\item \textbf{Hipótesis:} Supongamos que
+			$(X,\mathcal{T})$ es un espacio de Hausdorff
+			y que $f:X\to Y$ es un homeomorfismo.
+			
+			\item \textbf{Puntos distintos:} Sean
+			$y_1,y_2\in Y$ tales que $y_1\neq y_2$.
+			
+			\item \textbf{Preimágenes:} Como $f$ es
+			biyectiva, existen únicos $x_1,x_2\in X$
+			tales que $f(x_1)=y_1$ y $f(x_2)=y_2$.
+			Además, $x_1\neq x_2$.
+			
+			\item \textbf{Separación en $X$:} Por ser
+			$X$ un espacio de Hausdorff, existen abiertos
+			disjuntos $U,V\in\mathcal{T}$ tales que:
+			
+			\[
+			x_1\in U,\qquad
+			x_2\in V,\qquad
+			U\cap V=\emptyset.
+			\]
+			
+		\end{enumerate}
+		
+	\end{frame}
+	
+	% ==========================================
+	% DIAPOSITIVA 4
+	% TEOREMA DE HAUSDORFF - PARTE 2
+	% ==========================================
+	
+	\begin{frame}{Demostración: continuación}
+		
+		\begin{enumerate}
+			\setcounter{enumi}{4}
+			
+			\item \textbf{Imágenes abiertas:} Como $f$
+			es un homeomorfismo, también es una función
+			abierta. Por tanto, $f(U)$ y $f(V)$ son
+			abiertos en $Y$.
+			
+			\item \textbf{Pertenencia:} Por definición
+			de imagen, se cumple que:
+			
+			\[
+			y_1=f(x_1)\in f(U),\qquad
+			y_2=f(x_2)\in f(V).
+			\]
+			
+			\item \textbf{Disyunción:} Como $f$ es
+			inyectiva y $U\cap V=\emptyset$, se tiene:
+			
+			\[
+			\begin{aligned}
+				f(U)\cap f(V)
+				&=f(U\cap V)\\
+				&=f(\emptyset)\\
+				&=\emptyset.
+			\end{aligned}
+			\]
+			
+			\item \textbf{Conclusión:} Hemos encontrado
+			dos abiertos disjuntos de $Y$ que contienen,
+			respectivamente, a $y_1$ y $y_2$.
+			Por lo tanto, $(Y,\mathcal{T}^*)$ es un
+			espacio de Hausdorff.
+			
+		\end{enumerate}
+		
+		\vspace{0.15cm}
+		
+		\begin{center}
+			\[
+			\boxed{
+				X\text{ es }T_2
+				\Longrightarrow
+				Y\text{ es }T_2
+			}
+			\]
+		\end{center}
+		
+	\end{frame}
+	
+	% ==========================================
+	% DIAPOSITIVA 5
+	% OTROS EJEMPLOS DE INVARIANTES
+	% ==========================================
+	
+	\begin{frame}{Otros ejemplos de invariantes topológicos}
+		
+		\small
+		
+		\begin{itemize}
+			
+			\item \textbf{Conexidad:}
+			
+			Un espacio topológico $X$ es conexo si no
+			puede expresarse como la unión de dos abiertos
+			no vacíos y disjuntos.
+			
+			\textit{Invariante:} Si $X$ es conexo y
+			$f:X\to Y$ es un homeomorfismo, entonces
+			$Y$ también es conexo.
+			
+			\vspace{0.3cm}
+			
+			\item \textbf{Compacidad:}
+			
+			Un espacio topológico $X$ es compacto si todo
+			Recubrimiento abierto de $X$ admite un sub-recubrimiento
+			finito.
+			
+			\textit{Invariante:} Si $X$ es compacto y
+			$f:X\to Y$ es un homeomorfismo, entonces
+			$Y$ también es compacto.
+			
+			\vspace{0.3cm}
+			
+			\item \textbf{Entornos de un punto:}
+			
+			Un conjunto $N\subseteq X$ es un entorno de
+			$p\in X$ si existe un abierto
+			$U\in\mathcal{T}$ tal que:
+			
+			\[
+			p\in U\subseteq N.
+			\]
+			
+			\textit{Conservación:} Si $N$ es un entorno
+			de $p$ y $f:X\to Y$ es un homeomorfismo,
+			entonces $f(N)$ es un entorno de $f(p)$.
+			
+		\end{itemize}
+		
+		\vspace{0.15cm}
+		
+		\footnotesize
+		
+	\end{frame}
+	
+	% ==========================================
+	% DIAPOSITIVA 6
+	% NUMERABILIDAD Y SEPARABILIDAD
+	% ==========================================
+	
+	\begin{frame}{Otros invariantes topológicos}
+		
+		\begin{itemize}
+			
+			\item \textbf{Primer axioma de numerabilidad ($C_1$):}
+			
+			Un espacio topológico es primero contable
+			si cada uno de sus puntos posee una base
+			local numerable de entornos.
+			
+			\textit{Invariante:} Esta propiedad se
+			conserva bajo homeomorfismos.
+			
+			\vspace{0.4cm}
+			
+			\item \textbf{Segundo axioma de numerabilidad ($C_2$):}
+			
+			Un espacio topológico es segundo contable
+			si su topología admite una base numerable.
+			
+			\textit{Invariante:} Esta propiedad también
+			se conserva bajo homeomorfismos.
+			
+			\vspace{0.4cm}
+			
+			\item \textbf{Separabilidad:}
+			
+			Un espacio topológico es separable si
+			contiene un subconjunto numerable y denso
+			en él.
+			
+			\textit{Invariante:} Si $X$ es separable y
+			$f:X\to Y$ es un homeomorfismo, entonces
+			$Y$ también es separable.
+			
+		\end{itemize}
+		
+		\vspace{0.3cm}
+		
+		\begin{center}
+			\[
+			\boxed{
+				\text{Las propiedades topológicas se conservan
+					bajo homeomorfismos.}
+			}
+			\]
+		\end{center}
+		
+	\end{frame}
 
 % ------------------------------------------------
 \section{Resultados}
@@ -187,6 +498,12 @@
 
     También se pueden incluir expresiones en línea, como
     \( \mathbb{E}[X] = \mu \).
+
+    \begin{alertblock}{messi}{
+        probando pue    
+    } 
+    \end{alertblock}
+
 \end{frame}
 
 % ------------------------------------------------
