@@ -103,14 +103,54 @@
 \end{frame}
 
 % ------------------------------------------------
+\begin{frame}{Ejemplo introductorio}
+Ahora pasamos a la noción de espacios topológicos equivalentes. Comenzamos considerando un ejemplo:
+\[
+X = \{a, b, c, d, e\}, \quad Y = \{g, h, i, j, k\},
+\]
+\[
+\mathcal{T} = \{X, \emptyset, \{a\}, \{c, d\}, \{a, c, d\}, \{b, c, d, e\}\},
+\]
+y
+\[
+\mathcal{T}_1 = \{Y, \emptyset, \{g\}, \{i, j\}, \{g, i, j\}, \{h, i, j, k\}\}.
+\]
+Es claro que, en un sentido intuitivo, $(X, \mathcal{T})$ es ``equivalente'' a $(Y, \mathcal{T}_1)$. La función $f : X \to Y$ definida por $f(a) = g$, $f(b) = h$, $f(c) = i$, $f(d) = j$ y $f(e) = k$, proporciona dicha equivalencia. Ahora formalizamos esto.
+\end{frame}
+
 \section{Marco teórico}
 
-\begin{frame}{Antecedentes y conceptos}
-    \begin{itemize}
-        \item Definir los conceptos principales.
-        \item Presentar teorías o trabajos previos relevantes.
-        \item Explicar su relación con el tema.
-    \end{itemize}
+\begin{frame}{Definición de Homeomorfismo}
+\textbf{4.2.1 \quad Definición.} \quad Sea $(X, \mathcal{T})$ y $(Y, \mathcal{T}_1)$ espacios topológicos. Se dice que son homeomorfos si existe una función $f : X \to Y$ que cumple las siguientes propiedades:
+    \begin{enumerate}
+    \item[(i)] $f$ es inyectiva (esto es $f(x_1) = f(x_2)$ implica que $x_1 = x_2$),
+    \item[(ii)] $f$ es sobreyectiva (esto es, para todo $y \in Y$ existe un $x \in X$ tal que $f(x) = y$),
+    \item[(iii)] para cada $U \in \mathcal{T}_1$, $f^{-1}(U) \in \mathcal{T}$, y
+    \item[(iv)] para cada $V \in \mathcal{T}$, $f(V) \in \mathcal{T}_1$.
+\end{enumerate}
+
+Ademas, la función $f$ se dice que es un homeomorfismo entre $(X, \mathcal{T})$ y $(Y, \mathcal{T}_1)$. se escribe como $(X, \mathcal{T}) \cong (Y, \mathcal{T}_1)$. \hfill $\square$
+\end{frame}
+
+\section{Funciones abiertas y cerradas}
+
+\begin{frame}{Funciones abiertas y cerradas}
+  
+        \textbf{8.2.3 \quad Definiciones.} \quad Sean $(X, \mathcal{T})$ y $(Y, \mathcal{T}_1)$ espacios topológicos y $f$ una función de $X$ en $Y$. Entonces se dice que $f$ es una \textbf{función abierta} si para cada $A \in \mathcal{T}$, $f(A) \in \mathcal{T}_1$. Se dice que la función $f$ es una \textbf{función cerrada} si para cada conjunto cerrado $B$ en $(X, \mathcal{T})$, $f(B)$ es cerrado en $(Y, \mathcal{T}_1)$.
+    
+\end{frame}
+
+\section{Ejercicio}
+
+\begin{frame}{Ejercicio}
+\begin{block}{Proposición}
+\textit{Sean $(X, \tau)$ y $(Y, \tau_1)$ espacios topológicos, y sea $\mathcal{B}$ una base para la topología $\tau$. Una función $f : (X, \tau) \to (Y, \tau_1)$ es \textbf{abierta} si y solo si para todo elemento básico $B \in \mathcal{B}$, se cumple que $f(B) \in \tau_1$.}
+\end{block}
+
+\begin{itemize}
+    \item \textbf{Hipótesis:} $(X, \tau)$ y $(Y, \tau_1)$ son espacios topológicos y $\mathcal{B}$ es una base de $\tau$.
+    \item \textbf{Conclusión:} $f$ envía todo abierto de $\tau$ en un abierto de $\tau_1$ si y solo si envía cada abierto básico de $\mathcal{B}$ en un abierto de $\tau_1$.
+\end{itemize}
 \end{frame}
 
 % 3. Diferencia entre una biyección continua y un homeomorfismo.
