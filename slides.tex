@@ -74,22 +74,56 @@
 
 \begin{frame}{Equivalencia entre E.T}
 	\begin{block}{Definición}
-		Se dice que dos espacios topológicos, $(\mathcal{X}, \, \mathcal{T}_1)$ y $(\mathcal{Y}, \, \mathcal{T}_2)$ son equivalentes si existe un homeomorfismo entre ellos y se denota de la siguiente manera:
+		Se dice que dos espacios topológicos, $(X, \, \tau_X)$ y $(Y, \, \tau_Y)$ son equivalentes si existe un homeomorfismo entre ellos y se denota de la siguiente manera:
 		
-		$$(\mathcal{X}, \, \mathcal{T}_1) \, \widetilde{=} \, (\mathcal{Y}, \, \mathcal{T}_2)$$
+		$$(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y)$$
 	\end{block}
 	
 	Además, esta relación $\widetilde{=}$ es una relación de equivalencia, por lo que cumple las siguientes propiedades:
 	
 	\begin{enumerate}
-		\item Reflexividad: $(\mathcal{X}, \, \mathcal{T}_1) \, \widetilde{=} \, (\mathcal{X}, \, \mathcal{T}_1)$
-		\item Simetría: $(\mathcal{X}, \, \mathcal{T}_1) \, \widetilde{=} \, (\mathcal{Y}, \, \mathcal{T}_2) \iff 
-		(\mathcal{Y}, \, \mathcal{T}_2) \, \widetilde{=} \, (\mathcal{X}, \, \mathcal{T}_1)$
-		\item Transitividad: $(\mathcal{X}, \, \mathcal{T}_1) \, \widetilde{=} \, (\mathcal{Y}, \, \mathcal{T}_2) \wedge 
-		(\mathcal{Y}, \, \mathcal{T}_2) \, \widetilde{=} \, (\mathcal{Z}, \, \mathcal{T}_3) \implies
-		(\mathcal{X}, \, \mathcal{T}_1) \, \widetilde{=} \, (\mathcal{Z}, \, \mathcal{T}_3)$
+		\item Reflexividad: $(X, \, \tau_X) \, \widetilde{=} \, (X, \, \tau_X)$
+		\item Simetría: $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \iff 
+		(Y, \, \tau_Y) \, \widetilde{=} \, (X, \, \tau_X)$
+		\item Transitividad: $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
+		(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z) \implies
+		(X, \, \tau_X) \, \widetilde{=} \, (Z, \, \tau_Z)$
 	\end{enumerate}
 \end{frame}
+
+	\begin{frame}{Demostración}
+		\begin{enumerate}
+			\item Sea $(X, \, \tau_X)$ un espacio topológico. Note que $\exists f(x) = x \text{ con } f: (X, \, \tau_X) \to (X, \, \tau_X)$ tal que $\forall U \in \tau_X, \, f(U) = U \in T_X.$ Es evidente que $f(x)$ es biyectiva y que además $f^{-1}(x) = x$.
+			
+			$\implies (X, \, \tau_X) \, \widetilde{=} \, (X, \, \tau_X)$  
+			
+			\item Suponga que $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y)$. Entonces, $\exists f: X \to Y$ tal que $f(x)$ es biyectiva, y continua al igual que su inversa.
+			
+			Considere entonces $f^{-1}: Y \to X$ siendo $f^{-1}(x)$ biyectiva. Como la inversa de $f^{-1}(x)$ es $f(x)$ y esta es continua, entonces $f^{-1}(x)$ es un homeomorfismo.
+			
+			$\implies (X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \iff 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (X, \, \tau_X)$
+		\end{enumerate}
+	\end{frame}
+
+	\begin{frame}
+		\begin{enumerate}
+			\setcounter{enumi}{2}
+			\item Nuestra hipótesis es $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z)$
+			$\implies \exists f: X \to Y \,\, \wedge \,\, g: Y \to Z$ donde ambas funciones al igual que sus inversas son continuas. \medskip
+			
+			Tome $g \circ f: X \to Z$, como la composición de funciones continuas es continua, $g \circ f$ es continua. Por otro lado, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}: Z \to X$ también es continua. \medskip
+			
+			Al ser $(g \circ f)(x)$ continua al igual que su inversa y además biyectiva entonces $(g \circ f)(x)$ es un homeomorfismo de $X$ a $Z$. \medskip
+			
+			Concluimos que $(X, \, \tau_X) \, \widetilde{=} \, (Y, \, \tau_Y) \wedge 
+			(Y, \, \tau_Y) \, \widetilde{=} \, (Z, \, \tau_Z) \implies
+			(X, \, \tau_X) \, \widetilde{=} \, (Z, \, \tau_Z)$
+		\end{enumerate}
+		
+		$$\therefore \widetilde{=} \text{ es una relación de equivalencia.}$$
+	\end{frame}
 
 \begin{frame}{Antecedentes y conceptos}
     \begin{itemize}
