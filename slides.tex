@@ -1,0 +1,167 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Paquetes
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% Tema y colores
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{deepblue}{RGB}{0,45,90}
+\definecolor{accentblue}{RGB}{35,105,160}
+
+\setbeamercolor{structure}{fg=deepblue}
+\setbeamercolor{title}{fg=white,bg=deepblue}
+\setbeamercolor{frametitle}{fg=white,bg=deepblue}
+\setbeamercolor{palette primary}{fg=white,bg=deepblue}
+\setbeamercolor{palette secondary}{fg=white,bg=accentblue}
+\setbeamercolor{palette tertiary}{fg=white,bg=deepblue}
+\setbeamercolor{palette quaternary}{fg=white,bg=deepblue}
+
+% Datos de la presentación
+\title[ Título corto ]{Título de la presentación}
+\subtitle{Subtítulo o nombre del proyecto}
+\author{Grupo #2
+}
+\institute{Departamento o institución}
+\date{\today}
+
+\begin{document}
+
+% Portada
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Índice
+\begin{frame}{Contenido}
+    \tableofcontents
+\end{frame}
+
+% ------------------------------------------------
+\section{Introducción}
+
+\begin{frame}{Introducción}
+    \begin{itemize}
+        \item Presentar el tema de la exposición.
+        \item Explicar el contexto y la motivación.
+        \item Indicar el objetivo principal.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Objetivos}
+    \begin{block}{Objetivo general}
+        Escriba aquí el objetivo general.
+    \end{block}
+
+    \begin{block}{Objetivos específicos}
+        \begin{enumerate}
+            \item Primer objetivo específico.
+            \item Segundo objetivo específico.
+            \item Tercer objetivo específico.
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+% ------------------------------------------------
+\section{Marco teórico}
+
+\begin{frame}{Antecedentes y conceptos}
+    \begin{itemize}
+        \item Definir los conceptos principales.
+        \item Presentar teorías o trabajos previos relevantes.
+        \item Explicar su relación con el tema.
+    \end{itemize}
+\end{frame}
+
+% ------------------------------------------------
+\section{Metodología}
+
+\begin{frame}{Metodología}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Enfoque}
+                Describir el enfoque del trabajo.
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Procedimiento}
+                Describir los métodos y las técnicas utilizadas.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------
+\section{Resultados}
+
+\begin{frame}{Resultados principales}
+    \begin{itemize}
+        \item Presentar el primer resultado.
+        \item Explicar su significado.
+        \item Añadir evidencia u observaciones relevantes.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Ejemplo de tabla}
+    \centering
+    \begin{table}
+        \begin{tabular}{lcc}
+            \toprule
+            Categoría & Valor 1 & Valor 2 \\
+            \midrule
+            Elemento A & 10 & 15 \\
+            Elemento B & 12 & 18 \\
+            Elemento C & 8  & 14 \\
+            \bottomrule
+        \end{tabular}
+        \caption{Descripción de la tabla.}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Expresión matemática}
+    \begin{block}{Ejemplo}
+        \[
+            f(x) = ax^2 + bx + c
+        \]
+    \end{block}
+
+    También se pueden incluir expresiones en línea, como
+    \( \mathbb{E}[X] = \mu \).
+\end{frame}
+
+% ------------------------------------------------
+\section{Conclusiones}
+
+\begin{frame}{Conclusiones}
+    \begin{enumerate}
+        \item Primera conclusión.
+        \item Segunda conclusión.
+        \item Aporte o reflexión final.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Trabajo futuro}
+    \begin{itemize}
+        \item Posibles mejoras o ampliaciones.
+        \item Análisis o datos adicionales.
+        \item Próximos pasos.
+    \end{itemize}
+\end{frame}
+
+% Diapositiva final
+\begin{frame}
+    \centering
+    \Huge ¡Gracias!
+
+    \vspace{0.5cm}
+    \large ¿Preguntas?
+\end{frame}
+
+\end{document}
